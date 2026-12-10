@@ -35,7 +35,7 @@ export async function generateMetadata({
 
     return {
         title: {
-            default: "Vadim Ghedreutan",
+            default: t("title"),
             template: "%s | Vadim Ghedreutan",
         },
         description: t("description"),
@@ -44,16 +44,17 @@ export async function generateMetadata({
             { name: "Vadim Ghedreutan", url: "https://vadimghedreutan.net" },
         ],
         alternates: {
-            canonical: "https://vadimghedreutan.net",
+            canonical: `https://vadimghedreutan.net/${locale}`,
             languages: {
                 en: "https://vadimghedreutan.net/en",
                 de: "https://vadimghedreutan.net/de",
+                "x-default": "https://vadimghedreutan.net/en",
             },
         },
         openGraph: {
-            title: "Vadim Ghedreutan",
+            title: t("title"),
             description: t("description"),
-            url: "https://vadimghedreutan.net",
+            url: `https://vadimghedreutan.net/${locale}`,
             siteName: "Vadim Ghedreutan",
             images: [
                 {
@@ -78,7 +79,7 @@ export async function generateMetadata({
         },
         twitter: {
             card: "summary_large_image",
-            title: "Vadim Ghedreutan",
+            title: t("title"),
             description: t("description"),
             images: ["https://vadimghedreutan.net/og.jpg"],
         },

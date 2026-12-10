@@ -99,8 +99,9 @@
     "visitWebsite": "Website besuchen"
   },
   "metadata": {
-    "description": "Entwickler, Systemadministrator und Creator.",
-    "keywords": "Vadim Ghedreutan, Entwickler, Systemadministrator, Frontend, Java Backend, React, Next.js"
+    "title": "Vadim Ghedreutan — DevOps, Cloud & Softwareentwicklung",
+    "description": "Fokus auf DevOps, Cloud-Infrastruktur und Softwareentwicklung, mit Hintergrund in Linux, Windows Server, Netzwerken und modernen Webtechnologien.",
+    "keywords": "Vadim Ghedreutan, DevOps, Cloud-Infrastruktur, Systemadministration, Linux, Windows Server, Netzwerkadministration, Docker, Kubernetes, CI/CD, Automatisierung, Go, PostgreSQL, React, Next.js, TypeScript, KI-gestützte Softwareentwicklung"
   },
   "theme": {
     "label": "Design",
