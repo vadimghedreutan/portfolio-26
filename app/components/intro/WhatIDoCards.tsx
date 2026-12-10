@@ -24,7 +24,6 @@ export const DEPLOY_STEP_KEYS = [
     "deployStep2",
     "deployStep3",
     "deployStep4",
-    "deployStep5",
 ] as const
 
 function CardShell({

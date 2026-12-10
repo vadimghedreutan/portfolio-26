@@ -50,10 +50,9 @@
   "whatIDo": {
     "animationStatic": "Animations are reduced; all demo content is shown.",
     "deployStep1": "Build and test",
-    "deployStep2": "Build Docker image",
-    "deployStep3": "Push to container registry",
-    "deployStep4": "Deploy to Kubernetes",
-    "deployStep5": "Verify deployment health",
+    "deployStep2": "Build and push Docker image",
+    "deployStep3": "Deploy to Kubernetes",
+    "deployStep4": "Verify deployment health",
     "deploymentCaption": "Example workflow",
     "deploymentTitle": "Deployment & CI/CD",
     "developmentDescription": "Building modern web applications and exploring backend services with Go.",
