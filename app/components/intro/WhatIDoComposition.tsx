@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useReducedMotion } from "motion/react"
 import { useTranslations } from "next-intl"
-import { ArrowUpRight, Pause, Play } from "lucide-react"
+import { Pause, Play } from "lucide-react"
+import { Button, ButtonArrow } from "@/components/ui/button"
 import { GITHUB_PROFILE_URL } from "@/lib/contact"
 import { useDemoCycle } from "./useDemoCycle"
 import {
@@ -27,7 +28,7 @@ export default function WhatIDoComposition() {
     // composition leaves the viewport. The cycle (and the typing, which starts
     // at phase 0) only runs after this, so the prompt is never seen empty.
     const [started, setStarted] = useState(false)
-    const rootRef = useRef<HTMLDivElement>(null)
+    const rootRef = useRef<HTMLElement>(null)
     const terminalRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
@@ -106,110 +107,107 @@ export default function WhatIDoComposition() {
     const togglePause = useCallback(() => setPaused((p) => !p), [])
 
     return (
-        <div
+        <section
             ref={rootRef}
-            className="relative min-w-0 xl:[--bleed:calc((100vw_-_min(100vw,72rem))/2_+_2.5rem)] xl:mr-[calc(var(--bleed)*-1)]"
+            aria-labelledby="what-i-do-heading"
+            className="@container/bento pb-section"
         >
-            <div className="mb-3 flex items-center justify-between md:mb-4 xl:mb-0">
-                <p className="text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase xl:pl-1">
+            <div className="mb-4 flex min-h-11 items-center justify-between gap-4">
+                <h2
+                    id="what-i-do-heading"
+                    className="text-eyebrow uppercase text-muted-foreground"
+                >
                     {t("sectionLabel")}
-                </p>
+                </h2>
                 {animEnabled ? (
-                    <button
-                        type="button"
-                        onClick={togglePause}
-                        aria-label={
-                            paused ? t("playAnimation") : t("pauseAnimation")
-                        }
-                        className="-my-3 -mr-3 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
-                    >
-                        {paused ? (
-                            <Play className="size-4" aria-hidden />
-                        ) : (
-                            <Pause className="size-4" aria-hidden />
-                        )}
-                    </button>
-                ) : null}
+                    <>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={togglePause}
+                            aria-label={
+                                paused ? t("playAnimation") : t("pauseAnimation")
+                            }
+                            className="-me-3 @2xl/bento:hidden"
+                        >
+                            {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
+                        </Button>
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={togglePause}
+                            className="-me-4 hidden @2xl/bento:inline-flex"
+                        >
+                            {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
+                            {paused ? t("resumeAnimation") : t("pauseAnimation")}
+                        </Button>
+                    </>
+                ) : (
+                    <span className="sr-only">{t("animationStatic")}</span>
+                )}
             </div>
 
-            <div className="relative xl:overflow-hidden">
+            {/* Sunken panel with a faint dot grid; purely decorative. */}
+            <div className="relative isolate rounded-3xl border bg-muted p-2 sm:p-3 @2xl/bento:p-4">
                 <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(circle,var(--color-border)_1px,transparent_1px)] bg-size-[22px_22px] opacity-70 xl:block"
+                    className="pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-[radial-gradient(circle,var(--color-border-strong)_1px,transparent_1px)] bg-size-[--spacing(6)_--spacing(6)] mask-[radial-gradient(ellipse_at_center,black,transparent_80%)]"
                 />
-                <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-20 bg-linear-to-l from-background to-transparent xl:block"
-                />
-                <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-12 bg-linear-to-t from-background to-transparent xl:block"
-                />
-
-                <div
-                    className={`relative xl:pb-14 xl:pl-3 xl:pt-4 ${
-                        reduceMotion ? "" : "intro-cards-float"
-                    }`}
-                >
-                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 xl:w-[990px] xl:origin-top-left xl:rotate-[1.5deg] xl:grid-cols-[330px_330px_300px] xl:gap-x-4 xl:gap-y-5">
-                        <div
-                            ref={terminalRef}
-                            className="relative z-10 md:col-start-1 md:row-start-1 xl:self-start"
-                        >
+                <div className="grid grid-cols-1 gap-2 sm:gap-3 @2xl/bento:grid-cols-2 @4xl/bento:grid-cols-6">
+                    <div
+                        ref={terminalRef}
+                        className="@4xl/bento:col-span-3"
+                    >
                         <DevelopmentCard
                             active={activeMain === 0}
                             typedLength={typedLength}
                             showReady={showReady}
                         />
-                        </div>
-                        <NetworkingCard
-                            active={activeMain === 1}
-                            pulse={activeMain === 1 && !reduceMotion}
-                            className="relative z-10 max-md:order-4 md:col-start-2 md:row-start-1 xl:mt-4 xl:self-start"
-                        />
-                        <SystemAdminCard
-                            active={activeMain === 2}
-                            visibleRows={visibleRows}
-                            className="relative z-20 max-md:order-3 md:col-span-2 md:row-start-2 xl:col-start-1 xl:-mt-7 xl:ml-[110px] xl:w-[500px] xl:self-start"
-                        />
-                        <DeploymentCard
-                            visibleSteps={visibleSteps}
-                            className="relative z-0 max-md:order-2 md:col-start-1 md:row-start-3 xl:row-start-2 xl:mt-10 xl:w-[220px] xl:self-start"
-                        />
-                        <div className="hidden flex-col gap-4 md:col-start-2 md:row-start-3 md:flex xl:col-start-3 xl:row-span-2 xl:row-start-1 xl:mt-2 xl:gap-5">
-                            <ServerCard cpuPct={cpuPct} memPct={memPct} />
-                            <FirewallCard className="hidden xl:block" />
-                            <MonitoringCard className="hidden xl:block" />
-                        </div>
                     </div>
+                    <NetworkingCard
+                        active={activeMain === 1}
+                        pulse={activeMain === 1 && !reduceMotion}
+                        className="@4xl/bento:col-span-3"
+                    />
+                    <SystemAdminCard
+                        active={activeMain === 2}
+                        visibleRows={visibleRows}
+                        className="@2xl/bento:col-span-2 @4xl/bento:col-span-4"
+                    />
+                    <ServerCard
+                        cpuPct={cpuPct}
+                        memPct={memPct}
+                        className="hidden @2xl/bento:flex @4xl/bento:col-span-2"
+                    />
+                    <DeploymentCard
+                        visibleSteps={visibleSteps}
+                        className="@4xl/bento:col-span-2"
+                    />
+                    <FirewallCard className="hidden @2xl/bento:flex @4xl/bento:col-span-2" />
+                    <MonitoringCard className="hidden @2xl/bento:flex @4xl/bento:col-span-2" />
                 </div>
             </div>
 
-            <div className="relative z-20 mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-end sm:gap-5 xl:-mt-14 xl:pr-[var(--bleed)]">
-                {animEnabled ? (
-                    <button
-                        type="button"
-                        onClick={togglePause}
-                        className="hidden rounded-sm text-xs font-medium text-muted-foreground underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:inline"
+            {GITHUB_PROFILE_URL ? (
+                <div className="mt-6 flex justify-end">
+                    <Button
+                        asChild
+                        variant="secondary"
+                        className="w-full sm:w-auto"
                     >
-                        {paused ? t("resumeAnimation") : t("pauseAnimation")}
-                    </button>
-                ) : (
-                    <span className="sr-only">{t("animationStatic")}</span>
-                )}
-
-                {GITHUB_PROFILE_URL ? (
-                    <a
-                        href={GITHUB_PROFILE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 w-full items-center justify-center gap-0.5 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
-                    >
-                        <span>{t("viewGithub")}</span>
-                        <ArrowUpRight size={16} aria-hidden />
-                    </a>
-                ) : null}
-            </div>
-        </div>
+                        <a
+                            href={GITHUB_PROFILE_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {t("viewGithub")}
+                            <ButtonArrow />
+                        </a>
+                    </Button>
+                </div>
+            ) : null}
+        </section>
     )
 }

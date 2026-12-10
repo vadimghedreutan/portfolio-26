@@ -88,10 +88,12 @@ export async function generateMetadata({
     }
 }
 
+// Variable font: every weight plus the optical-size axis from one file.
 const bricolageGrotesque = Bricolage_Grotesque({
-    subsets: ["latin"],
-    weight: ["300", "400", "700"],
+    subsets: ["latin", "latin-ext"],
+    axes: ["opsz"],
     display: "swap",
+    variable: "--font-bricolage",
 })
 
 export default async function RootLayout({
@@ -109,14 +111,15 @@ export default async function RootLayout({
 
     setRequestLocale(locale)
     const messages = await getMessages()
+    const t = await getTranslations({ locale, namespace: "header" })
 
     return (
         <html
             lang={locale}
-            className={`${bricolageGrotesque.className} scroll-smooth`}
+            className={bricolageGrotesque.variable}
             suppressHydrationWarning
         >
-            <body className="antialiased">
+            <body>
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="system"
@@ -124,14 +127,22 @@ export default async function RootLayout({
                     disableTransitionOnChange
                 >
                     <NextIntlClientProvider messages={messages}>
-                        <div className="flex flex-col min-h-screen">
+                        <a
+                            href="#main-content"
+                            className="fixed start-4 top-4 z-60 -translate-y-24 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-lg focus:translate-y-0 motion-safe:transition-transform"
+                        >
+                            {t("skipToContent")}
+                        </a>
+                        <div className="flex min-h-svh flex-col">
                             <Header />
-                            <main className="flex-1 overflow-x-clip">
+                            <main
+                                id="main-content"
+                                tabIndex={-1}
+                                className="flex-1 overflow-x-clip focus-visible:outline-none"
+                            >
                                 {children}
                             </main>
-                            <div className="mt-auto">
-                                <Footer />
-                            </div>
+                            <Footer />
                         </div>
                     </NextIntlClientProvider>
                 </ThemeProvider>
