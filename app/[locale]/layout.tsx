@@ -13,6 +13,8 @@ import { routing } from "@/i18n/routing"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import { ThemeProvider } from "@/components/theme-provider"
+import { GITHUB_PROFILE_URL, LINKEDIN_URL, X_URL } from "@/lib/contact"
+import { SITE_NAME, SITE_URL, TWITTER_HANDLE } from "@/lib/site"
 
 export const viewport: Viewport = {
     width: "device-width",
@@ -24,7 +26,6 @@ export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
 }
 
-// Next.js 15: params is a Promise — await it here
 export async function generateMetadata({
     params,
 }: {
@@ -32,39 +33,46 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { locale } = await params
     const t = await getTranslations({ locale, namespace: "metadata" })
+    const title = t("title")
+    const description = t("description")
+    const url = `/${locale}`
 
     return {
+        metadataBase: new URL(SITE_URL),
         title: {
-            default: t("title"),
-            template: "%s | Vadim Ghedreutan",
+            default: title,
+            template: `%s | ${SITE_NAME}`,
         },
-        description: t("description"),
+        description,
         keywords: t("keywords").split(", "),
-        authors: [
-            { name: "Vadim Ghedreutan", url: "https://vadimghedreutan.net" },
-        ],
+        authors: [{ name: SITE_NAME, url: SITE_URL }],
         alternates: {
-            canonical: `https://vadimghedreutan.net/${locale}`,
+            canonical: url,
             languages: {
-                en: "https://vadimghedreutan.net/en",
-                de: "https://vadimghedreutan.net/de",
-                "x-default": "https://vadimghedreutan.net/en",
+                en: "/en",
+                de: "/de",
+                "x-default": "/en",
             },
         },
         openGraph: {
-            title: t("title"),
-            description: t("description"),
-            url: `https://vadimghedreutan.net/${locale}`,
-            siteName: "Vadim Ghedreutan",
-            images: [
-                {
-                    url: "https://vadimghedreutan.net/og.jpg",
-                    width: 1920,
-                    height: 1080,
-                },
-            ],
-            locale: locale === "de" ? "de-DE" : "en-US",
+            title,
+            description,
+            url,
+            siteName: SITE_NAME,
+            images: [{ url: "/og.jpg", width: 1920, height: 1080 }],
+            locale: OG_LOCALES[locale] ?? OG_LOCALES.en,
+            alternateLocale: Object.entries(OG_LOCALES)
+                .filter(([l]) => l !== locale)
+                .map(([, ogLocale]) => ogLocale),
             type: "website",
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            site: TWITTER_HANDLE,
+            creator: TWITTER_HANDLE,
+            images: ["/og.jpg"],
         },
         robots: {
             index: true,
@@ -77,16 +85,13 @@ export async function generateMetadata({
                 "max-snippet": -1,
             },
         },
-        twitter: {
-            card: "summary_large_image",
-            title: t("title"),
-            description: t("description"),
-            images: ["https://vadimghedreutan.net/og.jpg"],
-        },
         icons: { shortcut: "/favicon.ico", apple: "/apple-touch-icon.png" },
         verification: { google: "5cP42JTz0Y4vOZy_JAj7frAPm0KxsugsuzJ93GJQg5o" },
     }
 }
+
+/** Open Graph expects language_TERRITORY with an underscore. */
+const OG_LOCALES: Record<string, string> = { en: "en_US", de: "de_DE" }
 
 // Variable font: every weight plus the optical-size axis from one file.
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -112,6 +117,27 @@ export default async function RootLayout({
     setRequestLocale(locale)
     const messages = await getMessages()
     const t = await getTranslations({ locale, namespace: "header" })
+    const m = await getTranslations({ locale, namespace: "metadata" })
+
+    // type="application/ld+json" is a data block, not an executable script.
+    const personJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: SITE_NAME,
+        jobTitle: "Systems Administrator & Developer (DevOps & Cloud focus)",
+        url: SITE_URL,
+        image: `${SITE_URL}/profile_art.webp`,
+        description: m("description"),
+        address: {
+            "@type": "PostalAddress",
+            addressLocality: "Pforzheim",
+            addressCountry: "DE",
+        },
+        sameAs: [LINKEDIN_URL, GITHUB_PROFILE_URL, X_URL],
+        knowsAbout: m("keywords")
+            .split(", ")
+            .filter((topic) => topic !== SITE_NAME),
+    }
 
     return (
         <html
@@ -120,6 +146,15 @@ export default async function RootLayout({
             suppressHydrationWarning
         >
             <body>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(personJsonLd).replace(
+                            /</g,
+                            "\\u003c",
+                        ),
+                    }}
+                />
                 <ThemeProvider
                     attribute="class"
                     defaultTheme="system"
