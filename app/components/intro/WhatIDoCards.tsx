@@ -17,7 +17,34 @@ import {
 import { Fragment } from "react"
 import { useTranslations } from "next-intl"
 
-export const TERMINAL_COMMAND = "./mvnw spring-boot:run"
+export const TERMINAL_COMMAND = "go run ./cmd/api"
+
+// Only as many chips as fit on one row of the card at md+ (a second row would
+// push the composition's hand-tuned grid). PostgreSQL did not fit.
+const DEV_STACK = [
+    {
+        label: "Next.js",
+        mark: "N",
+        markClass: "rounded-full bg-primary text-[9px] text-primary-foreground",
+    },
+    {
+        label: "TypeScript",
+        mark: "TS",
+        markClass: "rounded bg-[#3178c6] text-[8px] font-bold text-white",
+    },
+    {
+        label: "Go",
+        mark: "Go",
+        markClass: "rounded bg-[#00add8] text-[8px] font-bold text-white",
+    },
+]
+
+export const DEPLOY_STEP_KEYS = [
+    "deployStep1",
+    "deployStep2",
+    "deployStep3",
+    "deployStep4",
+] as const
 
 function CardShell({
     children,
@@ -119,18 +146,20 @@ export function DevelopmentCard({
                 </p>
             </div>
             <div className="mt-3 hidden flex-wrap gap-2 md:flex">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-xs font-medium">
-                    <span className="flex size-4 items-center justify-center rounded-full bg-primary text-[9px] text-primary-foreground">
-                        N
+                {DEV_STACK.map(({ label, mark, markClass }) => (
+                    <span
+                        key={label}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-xs font-medium"
+                    >
+                        <span
+                            className={`flex size-4 items-center justify-center ${markClass}`}
+                            aria-hidden
+                        >
+                            {mark}
+                        </span>
+                        {label}
                     </span>
-                    Next.js
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2 py-1 text-xs font-medium">
-                    <span className="flex size-4 items-center justify-center rounded bg-[#3178c6] text-[8px] font-bold text-white">
-                        TS
-                    </span>
-                    TypeScript
-                </span>
+                ))}
             </div>
         </CardShell>
     )
@@ -344,12 +373,12 @@ export function DeploymentCard({
     className?: string
 }) {
     const t = useTranslations("whatIDo")
-    const steps = [
-        t("deployStep1"),
-        t("deployStep2"),
-        t("deployStep3"),
-        t("deployStep4"),
-    ]
+    const steps = DEPLOY_STEP_KEYS.map((key) => t(key))
+    const caption = (
+        <span className="ml-auto whitespace-nowrap text-[10px] font-medium uppercase tracking-wide text-muted-foreground xl:hidden">
+            {t("deploymentCaption")}
+        </span>
+    )
 
     return (
         <CardShell peripheral className={className}>
@@ -360,12 +389,14 @@ export function DeploymentCard({
                 <h3 className="text-base font-semibold leading-tight text-foreground">
                     {t("deploymentTitle")}
                 </h3>
+                {caption}
             </div>
             <div className="hidden items-center gap-2 md:flex">
                 <Cloud className="size-4 text-muted-foreground" aria-hidden />
                 <h4 className="text-sm font-semibold">
                     {t("deploymentTitle")}
                 </h4>
+                {caption}
             </div>
             <ul className="mt-2.5 space-y-1.5 md:mt-3 md:space-y-2">
                 {steps.map((step, i) => (

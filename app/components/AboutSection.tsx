@@ -79,6 +79,7 @@ export default function AboutSection() {
                     <div className="mt-6 max-w-[42rem] space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-relaxed lg:mt-8">
                         <p>{t("bioParagraph1")}</p>
                         <p>{t("bioParagraph2")}</p>
+                        <p>{t("bioParagraph3")}</p>
                     </div>
                 </div>
 

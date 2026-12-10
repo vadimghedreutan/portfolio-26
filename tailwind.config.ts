@@ -84,6 +84,8 @@ const config: Config = {
             },
         },
     },
-    plugins: [require("tw-animate-css")],
+    // tw-animate-css is loaded in globals.css (@import); Tailwind v4 does
+    // not read this file unless it is referenced with @config.
+    plugins: [],
 }
 export default config

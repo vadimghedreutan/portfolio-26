@@ -1,11 +1,13 @@
 "use client"
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react"
+import { useRef, useSyncExternalStore, type KeyboardEvent } from "react"
 import { useTheme } from "next-themes"
 import { useTranslations } from "next-intl"
 import { motion, useReducedMotion } from "motion/react"
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
+
+const subscribe = () => () => {}
 
 const OPTIONS: { value: "light" | "system" | "dark"; Icon: LucideIcon }[] = [
     { value: "light", Icon: Sun },
@@ -27,10 +29,14 @@ export default function ThemeSwitcher({
     const t = useTranslations("theme")
     const { theme, setTheme } = useTheme()
     const reduceMotion = useReducedMotion() ?? false
-    const [mounted, setMounted] = useState(false)
+    // false during SSR and hydration, true afterwards (the theme is only
+    // known on the client).
+    const mounted = useSyncExternalStore(
+        subscribe,
+        () => true,
+        () => false,
+    )
     const buttonRefs = useRef<(HTMLButtonElement | null)[]>([])
-
-    useEffect(() => setMounted(true), [])
 
     // Same footprint as the real control so nothing shifts after hydration.
     if (!mounted) {

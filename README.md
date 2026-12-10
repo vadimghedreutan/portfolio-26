@@ -1,12 +1,12 @@
 # My Portfolio 26
 
-This is my personal portfolio website built with **Next.js 15**, **Tailwind CSS v4**, **Motion** for animations, and **next-intl** for internationalization.
+This is my personal portfolio website, focused on DevOps, cloud infrastructure, systems administration and software development. It is built with **Next.js 16**, **Tailwind CSS v4**, **Motion** for animations, and **next-intl** for internationalization.
 
 ---
 
 ## 🛠 Built With
 
--   ⚡ **Next.js 15**
+-   ⚡ **Next.js 16**
 -   🎨 **Tailwind CSS v4**
 -   🎬 **Motion** (animations)
 -   🌍 **next-intl** (internationalization & localization)
@@ -16,7 +16,7 @@ This is my personal portfolio website built with **Next.js 15**, **Tailwind CSS 
 ## 🚀 Features
 
 -   📱 **Responsive Design (Mobile-first):** Fully optimized for all screen sizes.
--   🚀 **Fast Rendering with Next.js 15:** Optimized performance for SEO & user experience.
+-   🚀 **Fast Rendering with Next.js 16:** Optimized performance for SEO & user experience.
 -   🎞 **Smooth Animations with Motion:** Engaging transitions and effects.
 -   🌍 **Multi-language Support with next-intl:** Seamless language switching (EN/DE).
 

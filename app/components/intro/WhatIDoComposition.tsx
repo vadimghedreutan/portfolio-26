@@ -7,6 +7,7 @@ import { ArrowUpRight, Pause, Play } from "lucide-react"
 import { GITHUB_PROFILE_URL } from "@/lib/contact"
 import { useDemoCycle } from "./useDemoCycle"
 import {
+    DEPLOY_STEP_KEYS,
     DeploymentCard,
     DevelopmentCard,
     FirewallCard,
@@ -64,6 +65,7 @@ export default function WhatIDoComposition() {
     const activeMain = reduceMotion ? 0 : phase % 3
 
     const commandLength = TERMINAL_COMMAND.length
+    const deployStepCount = DEPLOY_STEP_KEYS.length
 
     const typedLength = useMemo(() => {
         // Before the card has been seen, show the finished command rather than
@@ -84,11 +86,14 @@ export default function WhatIDoComposition() {
           : 3
 
     const visibleSteps = reduceMotion
-        ? 4
+        ? deployStepCount
         : phase === 3
-          ? Math.min(4, 1 + Math.floor(((progress * 6) % 1) * 4))
+          ? Math.min(
+                deployStepCount,
+                1 + Math.floor(((progress * 6) % 1) * deployStepCount),
+            )
           : phase > 3
-            ? 4
+            ? deployStepCount
             : 1
 
     const cpuPct = reduceMotion
