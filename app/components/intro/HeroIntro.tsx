@@ -3,19 +3,22 @@
 import { motion, useReducedMotion } from "motion/react"
 import {
     ArrowUpRight,
-    Coffee,
+    Cloud,
     Container,
-    Leaf,
+    Infinity as InfinityIcon,
+    Network,
     Ship,
-    Workflow,
+    Terminal,
 } from "lucide-react"
 
+// Technical focus areas (not a list of claimed expertise levels).
 const STACK = [
-    { label: "Java", Icon: Coffee },
-    { label: "Spring Boot", Icon: Leaf },
+    { label: "Linux", Icon: Terminal },
+    { label: "DevOps", Icon: InfinityIcon },
+    { label: "Cloud", Icon: Cloud },
+    { label: "Networking", Icon: Network },
     { label: "Docker", Icon: Container },
     { label: "Kubernetes", Icon: Ship },
-    { label: "CI/CD", Icon: Workflow },
 ]
 
 type HeroIntroProps = {
