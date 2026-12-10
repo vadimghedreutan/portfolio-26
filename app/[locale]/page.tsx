@@ -52,6 +52,7 @@ export default async function Home({
                 description={h("description")}
                 contactMe={h("contactMe")}
                 aboutMe={h("aboutMe")}
+                networkingLabel={h("focusNetworking")}
             />
             <AboutSection />
         </main>

@@ -9,6 +9,7 @@ type IntroSectionProps = {
     description: string
     contactMe: string
     aboutMe: string
+    networkingLabel: string
 }
 
 export default function IntroSection({
@@ -17,6 +18,7 @@ export default function IntroSection({
     description,
     contactMe,
     aboutMe,
+    networkingLabel,
 }: IntroSectionProps) {
     // 5.25rem matches the header height at sm+ (size-11 logo + py-5).
     return (
@@ -31,6 +33,7 @@ export default function IntroSection({
                     description={description}
                     contactMe={contactMe}
                     aboutMe={aboutMe}
+                    networkingLabel={networkingLabel}
                 />
                 <WhatIDoComposition />
             </div>

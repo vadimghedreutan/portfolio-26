@@ -16,7 +16,9 @@ const STACK = [
     { label: "Linux", Icon: Terminal },
     { label: "DevOps", Icon: InfinityIcon },
     { label: "Cloud", Icon: Cloud },
-    { label: "Networking", Icon: Network },
+    // Label comes from translations (hero.focusNetworking); the rest are
+    // product/technology names that stay the same in every language.
+    { label: "Networking", Icon: Network, localized: true },
     { label: "Docker", Icon: Container },
     { label: "Kubernetes", Icon: Ship },
 ]
@@ -27,6 +29,7 @@ type HeroIntroProps = {
     description: string
     contactMe: string
     aboutMe: string
+    networkingLabel: string
 }
 
 function ArrowLink({
@@ -63,6 +66,7 @@ export default function HeroIntro({
     description,
     contactMe,
     aboutMe,
+    networkingLabel,
 }: HeroIntroProps) {
     const reduceMotion = useReducedMotion() ?? false
     const initial = reduceMotion ? false : { opacity: 0, y: 14 }
@@ -88,13 +92,13 @@ export default function HeroIntro({
                 {description}
             </p>
             <ul className="-mt-1 flex max-w-xl flex-wrap gap-2 xl:max-w-[25rem]">
-                {STACK.map(({ label, Icon }) => (
+                {STACK.map(({ label, Icon, localized }) => (
                     <li
                         key={label}
                         className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs font-medium text-foreground"
                     >
                         <Icon className="size-3.5 text-muted-foreground" aria-hidden />
-                        {label}
+                        {localized ? networkingLabel : label}
                     </li>
                 ))}
             </ul>
