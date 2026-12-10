@@ -36,7 +36,7 @@ export default async function Home({
     }
 
     return (
-        <main className="mx-auto w-full max-w-6xl px-5 sm:px-10">
+        <div className="container-page">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -55,6 +55,6 @@ export default async function Home({
                 networkingLabel={h("focusNetworking")}
             />
             <AboutSection />
-        </main>
+        </div>
     )
 }
