@@ -10,10 +10,7 @@ import { Button, ButtonArrow } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { GITHUB_PROFILE_URL, LINKEDIN_URL } from "@/lib/contact"
 
-const SECTIONS = [
-    { id: "about", labelKey: "about" },
-    { id: "contact", labelKey: "contact" },
-] as const
+const SECTIONS = [{ id: "about", labelKey: "about" }] as const
 
 type SectionId = (typeof SECTIONS)[number]["id"]
 

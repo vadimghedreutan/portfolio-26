@@ -25,7 +25,6 @@ type HeroIntroProps = {
     greeting: string
     headline: string
     description: string
-    contactMe: string
     aboutMe: string
     networkingLabel: string
 }
@@ -34,7 +33,6 @@ export default function HeroIntro({
     greeting,
     headline,
     description,
-    contactMe,
     aboutMe,
     networkingLabel,
 }: HeroIntroProps) {
@@ -64,17 +62,12 @@ export default function HeroIntro({
                         </li>
                     ))}
                 </ul>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <Button asChild size="lg">
-                        <a href="#contact">{contactMe}</a>
-                    </Button>
-                    <Button asChild variant="link" size="lg">
-                        <a href="#about">
-                            {aboutMe}
-                            <ButtonArrow direction="down" />
-                        </a>
-                    </Button>
-                </div>
+                <Button asChild size="lg" className="self-start">
+                    <a href="#about">
+                        {aboutMe}
+                        <ButtonArrow direction="down" />
+                    </a>
+                </Button>
             </div>
         </div>
     )

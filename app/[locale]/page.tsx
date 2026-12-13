@@ -16,7 +16,6 @@ export default async function Home({
                 greeting={h("greeting")}
                 headline={h("headline")}
                 description={h("description")}
-                contactMe={h("contactMe")}
                 aboutMe={h("aboutMe")}
                 networkingLabel={h("focusNetworking")}
             />

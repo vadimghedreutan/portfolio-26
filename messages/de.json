@@ -1,7 +1,6 @@
 {
   "header": {
     "about": "Über mich",
-    "contact": "Kontakt",
     "github": "GitHub",
     "linkedin": "LinkedIn",
     "menuClose": "Menü schließen",
@@ -27,22 +26,19 @@
     "timelinePortugalCountry": "Portugal",
     "timelinePortugalDetail": "Systemadministration"
   },
-  "contact": {
-    "copyright": "© {year} Vadim Ghedreutan",
-    "footerCredit": "Von mir gestaltet und entwickelt.",
-    "github": "GitHub",
-    "headline": "Lass uns reden.",
-    "linkedin": "LinkedIn",
+  "offTheClock": {
     "sectionNumber": "05",
-    "sectionTitle": "Kontakt",
-    "sendEmail": "E-Mail senden",
-    "supporting": "Du hast eine Projektidee oder eine passende Stelle für mich? Ich freue mich darauf, von dir zu hören."
+    "sectionTitle": "Freizeit",
+    "text": "Am Wochenende findet man mich auf den Mountainbike-Trails im Schwarzwald."
+  },
+  "footer": {
+    "copyright": "© {year} Vadim Ghedreutan",
+    "footerCredit": "Von mir gestaltet und entwickelt."
   },
   "hero": {
     "aboutMe": "Über mich",
     "availabilityAvailable": "Offen für Positionen in DevOps, Cloud und Systemadministration",
     "availabilityUnavailable": "Derzeit nicht verfügbar für neue Projekte",
-    "contactMe": "Kontakt aufnehmen",
     "description": "Fokus auf DevOps und Cloud-Infrastruktur, mit fundiertem Hintergrund in Systemadministration, Linux und Netzwerken, ergänzt durch moderne Frontend-Entwicklung.",
     "exploreProjects": "Projekte entdecken",
     "focusNetworking": "Netzwerke",
