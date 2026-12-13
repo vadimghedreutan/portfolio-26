@@ -5,7 +5,6 @@ type IntroSectionProps = {
     greeting: string
     headline: string
     description: string
-    contactMe: string
     aboutMe: string
     networkingLabel: string
 }
